@@ -34,6 +34,19 @@ describe('V2 distance units', () => {
         expect(roundTrip).toBeCloseTo(source, 12);
     });
 
+    it('keeps kilometres and miles unchanged for ordinary finite fractional values', () => {
+        expect(convertDistance(1.5, 'km', 'km')).toBe(1.5);
+        expect(convertDistance(2.375, 'mi', 'mi')).toBe(2.375);
+    });
+
+    it('round-trips negative fractional miles through kilometres within floating-point tolerance', () => {
+        const source = -0.75;
+        const kilometres = convertDistance(source, 'mi', 'km');
+        const roundTrip = convertDistance(kilometres, 'km', 'mi');
+
+        expect(roundTrip).toBeCloseTo(source, 12);
+    });
+
     it('allows zero and negative numeric conversion primitives', () => {
         expect(convertDistance(0, 'km', 'm')).toBe(0);
         expect(convertDistance(-1, 'km', 'm')).toBe(-1000);
