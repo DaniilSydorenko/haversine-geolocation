@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { EARTH_MEAN_RADIUS_M } from '../src/v2/distance';
 import { nearest } from '../src/v2/nearest';
 
 describe('V2 nearest', () => {
@@ -129,6 +130,33 @@ describe('V2 nearest', () => {
                 },
             ]),
         ).toThrowError(RangeError);
+    });
+
+    it('selects a closer candidate that appears last in the list', () => {
+        const equatorialOrigin = { latitude: 0, longitude: 0 };
+        const closestCandidate = Object.freeze({
+            id: 'lon-1',
+            latitude: 0,
+            longitude: 1,
+        });
+        const candidates = [
+            {
+                id: 'lon-5',
+                latitude: 0,
+                longitude: 5,
+            },
+            {
+                id: 'lon-3',
+                latitude: 0,
+                longitude: 3,
+            },
+            closestCandidate,
+        ];
+
+        const result = nearest(equatorialOrigin, candidates, { unit: 'm' });
+
+        expect(result?.point).toBe(closestCandidate);
+        expect(result?.distance).toBeCloseTo((EARTH_MEAN_RADIUS_M * Math.PI) / 180, 9);
     });
 
     it('selects the first candidate when distances are equal', () => {
