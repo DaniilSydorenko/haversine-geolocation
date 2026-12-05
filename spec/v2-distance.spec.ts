@@ -132,6 +132,10 @@ describe('V2 spherical distance', () => {
         expect(() =>
             distance(origin, { latitude: 0, longitude: 1 }, { radius: Infinity }),
         ).toThrowError(TypeError);
+
+        expect(() =>
+            distance(origin, { latitude: 0, longitude: 1 }, { radius: -Infinity }),
+        ).toThrowError(TypeError);
     });
 
     it('rejects zero and negative custom radii', () => {
@@ -156,5 +160,7 @@ describe('V2 spherical distance', () => {
         expect(() => distance(origin, target, 'm' as never)).toThrowError(TypeError);
         expect(() => distance(origin, target, null as never)).toThrowError(TypeError);
         expect(() => distance(origin, target, 5 as never)).toThrowError(TypeError);
+        expect(() => distance(origin, target, [] as never)).toThrowError(TypeError);
+        expect(() => distance(origin, target, ['km'] as never)).toThrowError(TypeError);
     });
 });
