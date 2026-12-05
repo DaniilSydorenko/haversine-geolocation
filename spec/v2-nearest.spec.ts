@@ -89,6 +89,48 @@ describe('V2 nearest', () => {
         expect(() => nearest(origin, [], 'm' as never)).toThrowError(TypeError);
     });
 
+    it('rejects null and array distance options for empty and nonempty candidates', () => {
+        const candidate = { latitude: 52.23, longitude: 21.012 };
+
+        expect(() => nearest(origin, [], null as never)).toThrowError(TypeError);
+        expect(() => nearest(origin, [], [] as never)).toThrowError(TypeError);
+        expect(() => nearest(origin, [], ['km'] as never)).toThrowError(TypeError);
+        expect(() => nearest(origin, [candidate], null as never)).toThrowError(TypeError);
+        expect(() => nearest(origin, [candidate], [] as never)).toThrowError(TypeError);
+        expect(() => nearest(origin, [candidate], ['km'] as never)).toThrowError(TypeError);
+    });
+
+    it('rejects malformed later candidates even after a valid zero-distance candidate', () => {
+        const northPoleOrigin = { latitude: 90, longitude: 0 };
+        const samePoleCandidate = Object.freeze({
+            id: 'north-pole-opposite-meridian',
+            latitude: 90,
+            longitude: 180,
+        });
+
+        expect(() =>
+            nearest(northPoleOrigin, [
+                samePoleCandidate,
+                {
+                    id: 'malformed-later',
+                    latitude: NaN,
+                    longitude: 0,
+                },
+            ]),
+        ).toThrowError(TypeError);
+
+        expect(() =>
+            nearest(northPoleOrigin, [
+                samePoleCandidate,
+                {
+                    id: 'out-of-range-later',
+                    latitude: 91,
+                    longitude: 0,
+                },
+            ]),
+        ).toThrowError(RangeError);
+    });
+
     it('selects the first candidate when distances are equal', () => {
         const candidates = [
             {
