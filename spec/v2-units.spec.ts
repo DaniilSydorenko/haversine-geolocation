@@ -26,6 +26,11 @@ describe('V2 distance units', () => {
         expect(miles).toBeCloseTo(6.2137119223733395, 12);
     });
 
+    it('converts fractional miles to kilometres including signed values', () => {
+        expect(convertDistance(0.125, 'mi', 'km')).toBeCloseTo(0.201168, 6);
+        expect(convertDistance(-0.125, 'mi', 'km')).toBeCloseTo(-0.201168, 6);
+    });
+
     it('round-trips between units within floating-point tolerance', () => {
         const source = 123.456789;
         const miles = convertDistance(source, 'km', 'mi');
