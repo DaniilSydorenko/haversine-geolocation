@@ -81,6 +81,15 @@ describe('V2 spherical distance', () => {
         ).toBeCloseTo(expected, 10);
     });
 
+    it('matches an analytic meridian arc across the equator', () => {
+        const expected = (EARTH_MEAN_RADIUS_M * Math.PI) / 3;
+        const southern = { latitude: -30, longitude: 42 };
+        const northern = { latitude: 30, longitude: 42 };
+
+        expect(distance(southern, northern, { unit: 'm' })).toBeCloseTo(expected, 8);
+        expect(distance(northern, southern, { unit: 'm' })).toBeCloseTo(expected, 8);
+    });
+
     it('takes the short path across the antimeridian', () => {
         const expected = (EARTH_MEAN_RADIUS_M * ((0.002 * Math.PI) / 180)) / 1000;
 
