@@ -72,4 +72,18 @@ describe('V2 distance units', () => {
             convertDistance(1, 'm', 'yards' as unknown as Parameters<typeof convertDistance>[2]),
         ).toThrowError(TypeError);
     });
+
+    it('accepts supported distance unit literals', () => {
+        expect(() => assertDistanceUnit('m')).not.toThrow();
+        expect(() => assertDistanceUnit('km')).not.toThrow();
+        expect(() => assertDistanceUnit('mi')).not.toThrow();
+    });
+
+    it('rejects non-string and malformed unit values', () => {
+        expect(() => assertDistanceUnit(null)).toThrowError(TypeError);
+        expect(() => assertDistanceUnit(undefined)).toThrowError(TypeError);
+        expect(() => assertDistanceUnit(1)).toThrowError(TypeError);
+        expect(() => assertDistanceUnit(['km'])).toThrowError(TypeError);
+        expect(() => assertDistanceUnit({ unit: 'km' })).toThrowError(TypeError);
+    });
 });
