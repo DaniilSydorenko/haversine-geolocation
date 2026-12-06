@@ -129,6 +129,29 @@ describe('V2 spherical distance', () => {
         ).toBeCloseTo((customRadius * Math.PI) / 2, 12);
     });
 
+    it('scales a 60-degree equatorial arc linearly with custom spherical radius', () => {
+        const equatorialStart = Object.freeze({ latitude: 0, longitude: 0 });
+        const equatorialEnd = Object.freeze({ latitude: 0, longitude: 60 });
+        const smallSphereOptions = Object.freeze({ unit: 'm' as const, radius: 1000 });
+        const largeSphereOptions = Object.freeze({ unit: 'm' as const, radius: 2000 });
+        const analyticEquatorialArc = (radiusMetres: number) => (radiusMetres * Math.PI) / 3;
+
+        const onSmallSphere = distance(
+            equatorialStart,
+            equatorialEnd,
+            smallSphereOptions,
+        );
+        const onLargeSphere = distance(
+            equatorialStart,
+            equatorialEnd,
+            largeSphereOptions,
+        );
+
+        expect(onSmallSphere).toBeCloseTo(analyticEquatorialArc(1000), 12);
+        expect(onLargeSphere).toBeCloseTo(analyticEquatorialArc(2000), 12);
+        expect(onLargeSphere).toBeCloseTo(onSmallSphere * 2, 12);
+    });
+
     it('rejects malformed coordinates', () => {
         expect(() => distance({ latitude: NaN, longitude: 0 }, origin)).toThrowError(TypeError);
     });
