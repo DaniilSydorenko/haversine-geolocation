@@ -136,16 +136,8 @@ describe('V2 spherical distance', () => {
         const largeSphereOptions = Object.freeze({ unit: 'm' as const, radius: 2000 });
         const analyticEquatorialArc = (radiusMetres: number) => (radiusMetres * Math.PI) / 3;
 
-        const onSmallSphere = distance(
-            equatorialStart,
-            equatorialEnd,
-            smallSphereOptions,
-        );
-        const onLargeSphere = distance(
-            equatorialStart,
-            equatorialEnd,
-            largeSphereOptions,
-        );
+        const onSmallSphere = distance(equatorialStart, equatorialEnd, smallSphereOptions);
+        const onLargeSphere = distance(equatorialStart, equatorialEnd, largeSphereOptions);
 
         expect(onSmallSphere).toBeCloseTo(analyticEquatorialArc(1000), 12);
         expect(onLargeSphere).toBeCloseTo(analyticEquatorialArc(2000), 12);
