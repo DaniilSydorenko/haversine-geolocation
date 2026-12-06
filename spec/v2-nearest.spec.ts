@@ -30,6 +30,40 @@ describe('V2 nearest', () => {
         expect(result?.distance).toBeGreaterThanOrEqual(0);
     });
 
+    it('selects the first object when duplicate coordinates tie with distinct metadata', () => {
+        const sharedCoordinates = {
+            latitude: 52.23,
+            longitude: 21.012,
+        };
+        const firstDuplicate = {
+            id: 'duplicate-first',
+            title: 'First duplicate',
+            ...sharedCoordinates,
+            metadata: {
+                tag: 'first',
+            },
+        };
+        const secondDuplicate = {
+            id: 'duplicate-second',
+            title: 'Second duplicate',
+            ...sharedCoordinates,
+            metadata: {
+                tag: 'second',
+            },
+        };
+        const fartherCandidate = {
+            id: 'oslo',
+            latitude: 59.9138688,
+            longitude: 10.7522454,
+        };
+
+        const result = nearest(origin, [firstDuplicate, secondDuplicate, fartherCandidate]);
+
+        expect(result?.point).toBe(firstDuplicate);
+        expect(result?.point.metadata.tag).toBe('first');
+        expect(result?.distance).toBeGreaterThan(0);
+    });
+
     it('preserves the original candidate object identity and metadata', () => {
         const candidate = {
             id: 'target',
