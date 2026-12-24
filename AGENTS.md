@@ -45,3 +45,21 @@ For an owner-requested implementation, bug fix, engineering test or code review,
 4. Independently verify exact-head CI and required local reviews; PR open, CI pass, merged and accepted are separate states. Never infer merge/release authority from this guidance.
 
 Central contract: https://github.com/DaniilSydorenko/.github/blob/main/docs/initiatives/ai-engineering/OPERATING_RULES.md . Local safety, privacy, release, workflow and ownership rules take precedence. This text does **not** activate a Cursor scheduler, managed launcher or cross-repo permissions.
+
+## Owner-signed Engineering Autopilot tasks
+
+A task launched from an owner-signed Engineering Autopilot queue is one bounded engineering round shared between roles. It does not replace any requirement above.
+
+- The launched agent performs design, implementation, local validation and one pull request, for the signed allowed paths only, and stops at the open pull request. It does not merge, edit the roadmap, release or publish.
+- The engine checks open pull requests, scope and exact-head CI.
+- The maintainer performs review, integration, post-integration audit, roadmap sync (or records NOT APPLICABLE with the reason) and handoff.
+
+This section grants no scheduling, merge, release, publication or cross-repository authority, and no default subagents.
+
+Boundaries between the two ways of working:
+
+- **Local development rounds** follow the sections above. **Managed delivery** follows this section; its scheduler and queue live outside this repository, which hosts none.
+- **Ownership:** this repository and its maintainer decide scope and acceptance. The queue executes a signed scope and decides nothing about the product.
+- **Serialized integration:** changes are integrated one at a time; a managed task starts only when no pull request is open.
+- **Exclusive managed execution:** while a managed task is queued or running, no other writer works on this repository, and no `@cursor` comment is posted for the same task.
+- **Owner authorization:** only the owner's signature starts a managed task. An issue, label, comment or this document does not.
